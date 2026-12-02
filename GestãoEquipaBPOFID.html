@@ -1,6 +1,6 @@
 
            
-          
+             
            
            <!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -887,8 +887,13 @@ canvas{
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:20px 0;">
 
     <div>
-        <label>Data</label><br>
-        <input type="date" id="fDataResumo">
+        <label>Data inicial</label><br>
+        <input type="date" id="fDataResumoInicio">
+    </div>
+
+    <div>
+        <label>Data final</label><br>
+        <input type="date" id="fDataResumoFim">
     </div>
 
     <div>
@@ -1650,7 +1655,8 @@ function limparFiltrosTempos(){
 
 function limparFiltrosResumo(){
 
-    document.getElementById("fDataResumo").value = "";
+    document.getElementById("fDataResumoInicio").value = "";
+    document.getElementById("fDataResumoFim").value = "";
     document.getElementById("fUserResumo").value = "";
     document.getElementById("fNomeResumo").value = "";
     document.getElementById("fEstadoResumo").value = "";
@@ -4744,14 +4750,23 @@ async function carregarResumoDia(){
         const tbody = document.getElementById("tblResumoDiaBody");
         tbody.innerHTML = "";
 
-        const fData = document.getElementById("fDataResumo").value.toLowerCase();
+        const dataInicio = document.getElementById("fDataResumoInicio").value;
+        const dataFim = document.getElementById("fDataResumoFim").value;
         const fUser = document.getElementById("fUserResumo").value.toLowerCase();
         const fNome = document.getElementById("fNomeResumo").value.toLowerCase();
         const fEstado = document.getElementById("fEstadoResumo").value.toLowerCase();
 
+        if(dataInicio && dataFim && dataInicio > dataFim){
+            alert("A data inicial não pode ser posterior à data final.");
+            return;
+        }
+
         const resultados = Object.values(resumo).filter(r => {
 
-            if(fData && r.data !== fData)
+            if(dataInicio && r.data < dataInicio)
+                return false;
+
+            if(dataFim && r.data > dataFim)
                 return false;
 
             if(fUser && !(r.user || "").toLowerCase().includes(fUser))
@@ -5118,13 +5133,18 @@ function exportarResumoDiaExcel(){
 
     XLSX.utils.book_append_sheet(wb, ws, "Resumo Dia");
 
-    const data = document.getElementById("fDataResumo").value;
+    const dataInicio = document.getElementById("fDataResumoInicio").value;
+    const dataFim = document.getElementById("fDataResumoFim").value;
 
     let nome;
 
-    if(data){
+    if(dataInicio && dataFim){
 
-        nome = `Resumo_Dia_${data}.xlsx`;
+        nome = `BPOFID_Resumo_Dia_${dataInicio}_a_${dataFim}.xlsx`;
+
+    }else if(dataInicio || dataFim){
+
+        nome = `BPOFID_Resumo_Dia_${dataInicio || dataFim}.xlsx`;
 
     }else{
 
@@ -7035,3 +7055,4 @@ window.addEventListener("load", function () {
 </script>
 
 </body></html>
+
