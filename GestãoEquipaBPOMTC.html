@@ -825,8 +825,13 @@ canvas{
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:20px 0;">
 
     <div>
-        <label>Data</label><br>
-        <input type="date" id="fDataResumo">
+        <label>Data inicial</label><br>
+        <input type="date" id="fDataResumoInicio">
+    </div>
+
+    <div>
+        <label>Data final</label><br>
+        <input type="date" id="fDataResumoFim">
     </div>
 
     <div>
@@ -1509,7 +1514,8 @@ function limparFiltrosTempos(){
 
 function limparFiltrosResumo(){
 
-    document.getElementById("fDataResumo").value = "";
+    document.getElementById("fDataResumoInicio").value = "";
+    document.getElementById("fDataResumoFim").value = "";
     document.getElementById("fUserResumo").value = "";
     document.getElementById("fNomeResumo").value = "";
     document.getElementById("fEstadoResumo").value = "";
@@ -4691,11 +4697,30 @@ async function carregarResumoDia(){
         // Os registos de Login/Logout/Pausas vêm da mesma fonte
         // já utilizada pela aba Logins. A tabela de Planeamento
         // continua a ser consultada apenas para obter o estado.
-        const dataFiltro = document.getElementById("fDataResumo")?.value || new Date().toISOString().slice(0,10);
+        const dataInicio = document.getElementById("fDataResumoInicio")?.value || "";
+        const dataFim = document.getElementById("fDataResumoFim")?.value || "";
+        const hoje = new Date().toISOString().slice(0,10);
+
+        if(dataInicio && dataFim && dataInicio > dataFim){
+            alert("A data inicial não pode ser posterior à data final.");
+            return;
+        }
+
+        // Sem datas, mantém o comportamento anterior: mostrar apenas hoje.
+        // Com duas datas, pesquisa todo o intervalo, incluindo os extremos.
+        let filtroDatas = "";
+        if(dataInicio && dataFim){
+            filtroDatas = `&data=gte.${encodeURIComponent(dataInicio)}&data=lte.${encodeURIComponent(dataFim)}`;
+        }else if(dataInicio || dataFim){
+            const dataUnica = dataInicio || dataFim;
+            filtroDatas = `&data=eq.${encodeURIComponent(dataUnica)}`;
+        }else{
+            filtroDatas = `&data=eq.${hoje}`;
+        }
 
         const [registosReq, planeamentoReq] = await Promise.all([
             fetch(
-                `${SUPABASE_URL}/rest/v1/MTCBPO_registosNSS?data=eq.${encodeURIComponent(dataFiltro)}&select=data,user,nome,tipo,inicio,fim,duracao&order=inicio.asc`,
+                `${SUPABASE_URL}/rest/v1/MTCBPO_registosNSS?select=data,user,nome,tipo,inicio,fim,duracao${filtroDatas}&order=data.asc,inicio.asc`,
                 {
                     headers:{
                         apikey:SUPABASE_API_KEY,
@@ -4802,14 +4827,19 @@ async function carregarResumoDia(){
         const tbody = document.getElementById("tblResumoDiaBody");
         tbody.innerHTML = "";
 
-        const fData = (document.getElementById("fDataResumo").value || dataFiltro).toLowerCase();
         const fUser = document.getElementById("fUserResumo").value.toLowerCase();
         const fNome = document.getElementById("fNomeResumo").value.toLowerCase();
         const fEstado = document.getElementById("fEstadoResumo").value.toLowerCase();
 
         const resultados = Object.values(resumo).filter(r => {
 
-            if(fData && r.data !== fData)
+            if(dataInicio && r.data < dataInicio)
+                return false;
+
+            if(dataFim && r.data > dataFim)
+                return false;
+
+            if(!dataInicio && !dataFim && r.data !== hoje)
                 return false;
 
             if(fUser && !(r.user || "").toLowerCase().includes(fUser))
@@ -5132,14 +5162,15 @@ function exportarResumoDiaExcel(){
 
     XLSX.utils.book_append_sheet(wb, ws, "Resumo Dia");
 
-    const data = document.getElementById("fDataResumo").value;
+    const dataInicio = document.getElementById("fDataResumoInicio").value;
+    const dataFim = document.getElementById("fDataResumoFim").value;
 
     let nome;
 
-    if(data){
-
-        nome = `Resumo_Dia_${data}.xlsx`;
-
+    if(dataInicio && dataFim){
+        nome = `Resumo_Dia_${dataInicio}_a_${dataFim}.xlsx`;
+    }else if(dataInicio || dataFim){
+        nome = `Resumo_Dia_${dataInicio || dataFim}.xlsx`;
     }else{
 
         const hoje = new Date();
@@ -6214,4 +6245,3 @@ window.addEventListener("load", function () {
 </script>
 
 </body></html>
-
