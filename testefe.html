@@ -156,6 +156,7 @@ body{background:#CADCCB}
 <section class="page" id="paginaRejeitados">
   <div class="admin-card">
     <h3>Pedidos Rejeitados</h3>
+    <div class="note">Os pedidos rejeitados ficam registados neste histórico. Os dias são removidos dos pedidos ativos, permitindo ao colaborador voltar a submetê-los.</div>
     <div class="toolbar">
       <input class="field" id="pesquisaRejeitados" type="search" placeholder="Pesquisar por nome, tipo ou data" style="min-width:280px;flex:1">
       <button class="btn btn-secondary" onclick="carregarPedidosRejeitados()">Atualizar lista</button>
@@ -908,7 +909,7 @@ async function alterarEstado(novo){
   if(novo==='rejeitado'){
     const confirmar=await confirmarCentro(
       'Eliminar dia da base de dados?',
-      `Queres eliminar o dia ${formatarDataSNAT(data)} da base de dados?\n\nAo confirmar, o dia fica guardado no histórico de Pedidos Rejeitados e é possivel ao colaborador voltar a submeter, permitindo ao colaborador voltar a submetê-lo.`,
+      `Queres eliminar o dia ${formatarDataSNAT(data)} da base de dados?\n\nAo confirmar, o pedido ficará registado no histórico de Pedidos Rejeitados e o dia será removido dos pedidos ativos, permitindo ao colaborador voltar a submetê-lo.`,
       'Sim, eliminar','Voltar atrás'
     );
     if(!confirmar)return;
@@ -924,7 +925,7 @@ async function alterarEstado(novo){
       await carregarPedidosRejeitados();
       await carregarGestaoPedidos();
       render();
-      toast(`Dia ${formatarDataSNAT(data)} guardado no histórico de Pedidos Rejeitados e eliminado da base de dados. O colaborador poderá voltar a submetê-lo.`);
+      toast(`Pedido registado no histórico de Pedidos Rejeitados. O colaborador poderá voltar a submeter este dia.`);
       return;
     }
     await guardarEstadoPersistido(p,data,novo);
@@ -1536,3 +1537,6 @@ criarFiltros();atualizarOpcoesFiltroEquipa();render();carregarDadosSupabase();ca
 </script>
 </body>
 </html>
+
+
+
