@@ -162,7 +162,7 @@ body{background:#CADCCB}
       <button class="btn btn-primary" onclick="exportarRejeitadosExcel()">Exportar rejeitados para Excel</button>
     </div>
     <div class="note" id="contagemRejeitados">A carregar pedidos rejeitados...</div>
-    <div class="table-scroll"><table class="admin-table"><thead><tr><th>Nome</th><th>Tipo de dias</th><th>Dia rejeitado</th><th>Data de registo</th><th>Ação</th></tr></thead><tbody id="tabelaRejeitados"><tr><td colspan="5" class="empty">A carregar...</td></tr></tbody></table></div>
+    <div class="table-scroll"><table class="admin-table"><thead><tr><th>Nome</th><th>Tipo de dias</th><th>Dia rejeitado</th><th>Data de registo</th></tr></thead><tbody id="tabelaRejeitados"><tr><td colspan="5" class="empty">A carregar...</td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -903,35 +903,37 @@ function fecharModalFora(e){if(e.target.id==='modalOverlay')fecharModal()}
 async function alterarEstado(novo){
   if(!selecionado)return;
   const {p,data}=selecionado;
-  // Ao rejeitar, permite arquivar o dia e eliminá-lo logo da tabela principal,
-  // sem obrigar a abrir posteriormente a Gestão de pedidos.
-  const eliminarDepoisRejeitar=novo==='rejeitado'
-    ? await confirmarCentro('Eliminar também da base de dados?',`Queres eliminar também o dia ${formatarDataSNAT(data)} da base de dados?\n\nSim: fica registado em Pedidos Rejeitados, mas é eliminado da base de dados para o colaborador o poder voltar a submeter.\n\nNão: fica apenas Rejeitado e mantém-se na base de dados.` ,'Sim, eliminar','Não, manter')
-    : false;
+  // Rejeitar significa arquivar no histórico e remover o dia de fid_SNAT.
+  // Voltar atrás fecha apenas a confirmação, sem alterar qualquer registo.
+  if(novo==='rejeitado'){
+    const confirmar=await confirmarCentro(
+      'Eliminar dia da base de dados?',
+      `Queres eliminar o dia ${formatarDataSNAT(data)} da base de dados?\n\nAo confirmar, o dia fica guardado no histórico de Pedidos Rejeitados e é possivel ao colaborador voltar a submeter, permitindo ao colaborador voltar a submetê-lo.`,
+      'Sim, eliminar','Voltar atrás'
+    );
+    if(!confirmar)return;
+  }
   document.querySelectorAll('.modal-actions .btn').forEach(b=>b.disabled=true);
   try{
     if(novo==='rejeitado'){
       await arquivarPedidoRejeitado(p,data);
-      if(eliminarDepoisRejeitar){
-        await eliminarDiaDaTabelaPrincipal(p,data);
-        diasRejeitados.add(chaveDiaRejeitado(p.id,data));
-        fecharModal();
-        await carregarDadosSupabase();
-        await carregarPedidosRejeitados();
-        await carregarGestaoPedidos();
-        render();
-        toast(`Dia ${formatarDataSNAT(data)} rejeitado, guardado no histórico e eliminado de fid_SNAT. O colaborador poderá voltar a submetê-lo.`);
-        return;
-      }
+      await eliminarDiaDaTabelaPrincipal(p,data);
+      diasRejeitados.add(chaveDiaRejeitado(p.id,data));
+      fecharModal();
+      await carregarDadosSupabase();
+      await carregarPedidosRejeitados();
+      await carregarGestaoPedidos();
+      render();
+      toast(`Dia ${formatarDataSNAT(data)} guardado no histórico de Pedidos Rejeitados e eliminado da base de dados. O colaborador poderá voltar a submetê-lo.`);
+      return;
     }
     await guardarEstadoPersistido(p,data,novo);
     if(!p.estadosDia)p.estadosDia={};
     p.estadosDia[data]=novo;
-    if(novo==='rejeitado')diasRejeitados.add(chaveDiaRejeitado(p.id,data));
-    else diasRejeitados.delete(chaveDiaRejeitado(p.id,data));
+    diasRejeitados.delete(chaveDiaRejeitado(p.id,data));
     fecharModal();
     render();
-    toast(novo==='aprovado'?'Dia aprovado e guardado no Supabase.':novo==='rejeitado'?'Dia rejeitado e retirado do mapa; os restantes dias do pedido mantêm-se.':'Dia voltou a submetido e foi guardado no Supabase.');
+    toast(novo==='aprovado'?'Dia aprovado e guardado no Supabase.':'Dia voltou a submetido e foi guardado no Supabase.');
   }catch(err){console.error(err);toast(`Não foi possível concluir a operação no Supabase. ${err.message}`,false)}
   finally{document.querySelectorAll('.modal-actions .btn').forEach(b=>b.disabled=false)}
 }
@@ -1161,7 +1163,7 @@ function renderPedidosRejeitados(){
   const termo=String(document.getElementById('pesquisaRejeitados')?.value||'').trim().toLocaleLowerCase('pt-PT');
   const dados=pedidosRejeitados.filter(p=>!termo||[p.nome,p.tipo_dias,p.data_rejeitada,p.data_inicio,p.data_fim,p.total_dias].some(v=>String(v??'').toLocaleLowerCase('pt-PT').includes(termo)));
   document.getElementById('contagemRejeitados').textContent=termo?`${dados.length} de ${pedidosRejeitados.length} registos encontrados.`:`${pedidosRejeitados.length} registos no histórico permanente.`;
-  tbody.innerHTML=dados.map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.tipo_dias)}</td><td>${esc(formatarDataSNAT(p.data_rejeitada))}</td><td>${esc(p.data_registo?new Date(p.data_registo).toLocaleString('pt-PT'):'—')}</td><td><button type="button" class="btn btn-primary" onclick="voltarPedidoSubmetido('${esc(String(p.pedido_id))}','${esc(String(p.data_rejeitada||'').slice(0,10))}')">Voltar a submetido</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">${termo?'Não existem registos que correspondam à pesquisa.':'Ainda não existem pedidos rejeitados.'}</td></tr>`;
+  tbody.innerHTML=dados.map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.tipo_dias)}</td><td>${esc(formatarDataSNAT(p.data_rejeitada))}</td><td>${esc(p.data_registo?new Date(p.data_registo).toLocaleString('pt-PT'):'—')}</td></tr>`).join('')||`<tr><td colspan="4" class="empty">${termo?'Não existem registos que correspondam à pesquisa.':'Ainda não existem pedidos rejeitados.'}</td></tr>`;
 }
 function exportarRejeitadosExcel(){
   try{
@@ -1182,37 +1184,6 @@ function exportarRejeitadosExcel(){
   }catch(e){console.error(e);toast('Não foi possível exportar os rejeitados: '+(e?.message||e),false);}
 }
 
-async function voltarPedidoSubmetido(pedidoIdParam,dataParam){
-  const registo=pedidosRejeitados.find(x=>String(x.pedido_id)===String(pedidoIdParam)&&String(x.data_rejeitada||'').slice(0,10)===String(dataParam).slice(0,10));
-  if(!registo)return;
-  const pedidoId=String(registo.pedido_id),data=String(registo.data_rejeitada||'').slice(0,10);
-  if(!data){toast('O registo não tem uma data rejeitada válida.',false);return;}
-  const confirmar=await confirmarCentro('Voltar a submeter?',`Queres retirar ${registo.nome||'este pedido'} de Pedidos Rejeitados e voltar a colocar o dia ${formatarDataSNAT(data)} como Submetido no mapa?`,'Sim, voltar a submeter','Cancelar');
-  if(!confirmar)return;
-  try{
-    // Confirma diretamente na tabela principal para evitar decisões com base
-    // numa cópia local desatualizada.
-    const consulta=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?select=id& id=eq.${encodeURIComponent(pedidoId)}`.replace('& id=','&id='),{headers:headers({Accept:'application/json'})});
-    if(!consulta.ok)throw new Error(`Não foi possível confirmar a existência do pedido em ${SUPABASE_TABLE} (erro ${consulta.status}): ${await consulta.text()}`);
-    const registosAtuais=await consulta.json();
-    const existe=colaboradores.flatMap(c=>c.pedidos).find(p=>String(p.id)===pedidoId);
-    // O histórico é permanente. Se o pedido já não existir na fid_SNAT,
-    // não pode ser recriado nem devolvido ao mapa a partir do registo rejeitado.
-    if(!Array.isArray(registosAtuais)||registosAtuais.length===0||!existe){
-      await avisoCentro('Não é possível voltar a submeter','Este pedido já foi rejeitado e eliminado da base de dados. O registo mantém-se no histórico de Pedidos Rejeitados.',false);
-      return;
-    }
-    await guardarEstadoPersistido(existe,data,'submetido');
-    const del=await fetch(`${SUPABASE_URL}/rest/v1/${REJEITADOS_TABLE}?pedido_id=eq.${encodeURIComponent(pedidoId)}&data_rejeitada=eq.${encodeURIComponent(data)}`,{method:'DELETE',headers:headers({Prefer:'return=minimal'})});
-    if(!del.ok)throw new Error(`Não foi possível retirar o registo do histórico (erro ${del.status}): ${await del.text()}`);
-    diasRejeitados.delete(chaveDiaRejeitado(pedidoId,data));
-    pedidosRejeitados=pedidosRejeitados.filter(x=>!(String(x.pedido_id)===pedidoId&&String(x.data_rejeitada||'').slice(0,10)===data));
-    if(existe){if(!existe.estadosDia)existe.estadosDia={};existe.estadosDia[data]='submetido';}
-    await carregarDadosSupabase();
-    renderPedidosRejeitados();render();
-    toast('Dia retirado dos rejeitados e devolvido ao mapa como Submetido.');
-  }catch(e){console.error(e);toast(`Não foi possível voltar a submetido: ${e.message}`,false)}
-}
 function formatarDataSNAT(v){
   const s=String(v??'').slice(0,10);
   return /^\d{4}-\d{2}-\d{2}$/.test(s)?s.split('-').reverse().join('/'):s||'—';
@@ -1565,9 +1536,3 @@ criarFiltros();atualizarOpcoesFiltroEquipa();render();carregarDadosSupabase();ca
 </script>
 </body>
 </html>
-
-
-
-
-
-
