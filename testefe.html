@@ -906,7 +906,7 @@ async function alterarEstado(novo){
   // Ao rejeitar, permite arquivar o dia e eliminá-lo logo da tabela principal,
   // sem obrigar a abrir posteriormente a Gestão de pedidos.
   const eliminarDepoisRejeitar=novo==='rejeitado'
-    ? await confirmarCentro('Eliminar também da base de dados?',`Queres eliminar também o dia ${formatarDataSNAT(data)} da base de dados?\n\nSim: fica registado em Pedidos Rejeitados, mas é removido de fid_SNAT para o colaborador o poder voltar a submeter.\n\nNão: fica apenas Rejeitado e mantém-se na base de dados.` ,'Sim, eliminar','Não, manter')
+    ? await confirmarCentro('Eliminar também da base de dados?',`Queres eliminar também o dia ${formatarDataSNAT(data)} da base de dados?\n\nSim: fica registado em Pedidos Rejeitados, mas é eliminado da base de dados para o colaborador o poder voltar a submeter.\n\nNão: fica apenas Rejeitado e mantém-se na base de dados.` ,'Sim, eliminar','Não, manter')
     : false;
   document.querySelectorAll('.modal-actions .btn').forEach(b=>b.disabled=true);
   try{
