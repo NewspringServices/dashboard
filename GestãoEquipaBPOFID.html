@@ -1,8 +1,4 @@
-
-           
-             
-           
-           <!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8">
+ <!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supervisor Dashboard</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -4841,7 +4837,8 @@ async function carregarResumoDia(){
                 tempoTrabalhado - (totalPausas * 3600)
             );
 
-            const jornada = 7.5 * 3600;
+            // Jornada diária específica: Salomé trabalha 6 horas efetivas; restantes mantêm 7h30.
+            const jornada = (String(r.nome || "").trim().toLocaleLowerCase("pt-PT") === "salomé marques ribeiro" ? 6 : 7.5) * 3600;
             const falta = Math.max(0, jornada - tempoTrabalhado);
             const extra = Math.max(0, tempoTrabalhado - jornada);
 
@@ -7055,4 +7052,3 @@ window.addEventListener("load", function () {
 </script>
 
 </body></html>
-
