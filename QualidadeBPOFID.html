@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard de Qualidade</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}:root{--verde:#2E7D32;--verde2:#43A047;--verde3:#66BB6A;--verdeClaro:#E8F5E9;--branco:#fff;--cinza:#f4f7f6;--texto:#263238}body{display:flex;background:var(--cinza);color:var(--texto)}.sidebar{width:260px;height:100vh;overflow-y:auto;position:fixed;left:0;top:0;background:linear-gradient(180deg,#2E7D32,#1B5E20);color:#fff;padding:25px 18px;box-shadow:4px 0 20px rgba(0,0,0,.15)}.logo{width:100%;height:90px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;text-align:center}.logo b{font-size:24px}.logo span{font-size:12px}.menu a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:13px 15px;border-radius:10px;margin-bottom:8px;transition:.25s;font-weight:500;cursor:pointer}.menu a:hover{background:rgba(255,255,255,.18);transform:translateX(6px)}.menu a.active{background:#fff;color:#2E7D32;font-weight:700}.main{margin-left:260px;flex:1}.top{background:#fff;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.08)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:25px}.card{background:#fff;border-left:6px solid var(--verde);border-radius:14px;padding:22px;box-shadow:0 5px 18px rgba(0,0,0,.08)}.card h3{color:var(--verde);margin-bottom:8px}.content{padding:0 25px 25px}.panel{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-bottom:20px}.panel h3{color:var(--verde);margin-bottom:18px}button{background:linear-gradient(135deg,#43A047,#2E7D32);color:#fff;border:none;border-radius:10px;padding:10px 18px;cursor:pointer;font-size:14px;font-weight:600;transition:.25s}button:hover{background:linear-gradient(135deg,#2E7D32,#1B5E20);transform:translateY(-2px);box-shadow:0 8px 18px rgba(46,125,50,.25)}button.secondary{background:#78909c}button.danger{background:#c62828}input,select,textarea{width:100%;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px;background:#fff;transition:.2s}input,select{height:42px}textarea{min-height:85px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde2);box-shadow:0 0 0 3px rgba(67,160,71,.18)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.field label{display:block;font-weight:600;margin-bottom:6px;font-size:13px}.hidden{display:none!important}.criterio{border:1px solid #e0e6e2;border-radius:12px;padding:15px;margin-bottom:12px;background:#fbfdfb}.criterio-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.peso{font-size:12px;color:#607d8b}.ops{display:flex;gap:10px;margin-top:12px}.ops button{min-width:80px}.selected{box-shadow:0 0 0 3px rgba(255,255,255,.35) inset}.obs{display:none;margin-top:12px}.obs.show{display:block}.small{font-size:12px;color:#607d8b}.resultado{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin-top:18px}.result{background:#f7f9f7;border:1px solid #e5e8e5;border-radius:12px;padding:18px;text-align:center}.result strong{display:block;font-size:28px;color:var(--verde)}.bar{height:18px;background:#e0e0e0;border-radius:20px;overflow:hidden;margin-top:15px}.fill{height:100%;width:0;background:var(--verde2);transition:.3s}table{width:100%;border-collapse:collapse}th{background:#2E7D32;color:#fff;padding:12px;text-align:left}.filtros-objetivo th{background:#f1f7f2;padding:7px}.filtros-objetivo input{height:34px;min-width:110px;padding:6px 8px;font-size:12px;border-radius:6px}td{padding:10px;border-bottom:1px solid #ECEFF1}tbody tr:nth-child(even){background:#F8FBF8}.table-wrap{overflow:auto}.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}.good{background:#E8F5E9;color:#2E7D32}.mid{background:#fff3e0;color:#ef6c00}.bad{background:#ffebee;color:#c62828}.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.detail{white-space:pre-wrap;background:#f7f9f7;padding:15px;border-radius:10px;margin-top:15px}
 
@@ -15,6 +14,9 @@
 .readonly-criterion{border:1px solid #e0e6e2;border-radius:12px;padding:14px;margin-bottom:10px;background:#fbfdfb}
 .readonly-criterion .answer{font-weight:700;margin-top:7px}
 .readonly-obs{margin-top:8px;background:#fff;padding:9px;border-radius:8px;border-left:3px solid var(--verde2)}
+
+.report-print{font-family:Arial,sans-serif;color:#263238}.report-print .report-page{page-break-after:always;break-after:page;padding:0;min-height:250mm}.report-print .report-page:last-child{page-break-after:auto;break-after:auto}.report-print .report-banner{background:#1B5E20;color:#fff;padding:22px 26px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:20px}.report-print .report-banner img{max-width:155px;max-height:48px;object-fit:contain}.report-print h1{font-size:22px;margin:0 0 5px}.report-print .sub{font-size:12px;opacity:.9}.report-print .report-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.report-print .meta-box{background:#E8F5E9;border:1px solid #C8E6C9;border-radius:8px;padding:11px}.report-print .meta-box span{display:block;color:#2E7D32;font-size:10px;margin-bottom:5px}.report-print .meta-box b{font-size:14px}.report-print .report-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 20px}.report-print .kpi{background:#F4FAF4;border:1px solid #C8E6C9;border-left:4px solid #2E7D32;border-radius:8px;padding:12px}.report-print .kpi span{display:block;font-size:10px;color:#47734B;margin-bottom:6px}.report-print .kpi b{font-size:20px;color:#1B5E20}.report-print .callout{background:#E8F5E9;border-left:4px solid #43A047;padding:12px 14px;border-radius:6px;margin:14px 0;font-size:12px}.report-print h2{font-size:15px;color:#1B5E20;margin:20px 0 9px}.report-print table{width:100%;border-collapse:collapse;font-size:10px}.report-print th{background:#1B5E20;color:white;text-align:left;padding:8px}.report-print td{padding:7px;border-bottom:1px solid #DCEBDD;vertical-align:top}.report-print tr:nth-child(even) td{background:#F4FAF4}.report-print .report-footer{margin-top:20px;border-top:1px solid #dfe6df;padding-top:8px;color:#78909c;font-size:9px;display:flex;justify-content:space-between}
+@media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}body{display:block;background:#fff}.report-print{padding:0}.report-print .report-page{margin:0}.report-print .report-banner{background-color:#1B5E20!important;color:#fff!important;box-shadow:inset 0 0 0 1000px #1B5E20}.report-print th{background-color:#1B5E20!important;color:#fff!important;box-shadow:inset 0 0 0 1000px #1B5E20}.report-print .meta-box{background-color:#E8F5E9!important;box-shadow:inset 0 0 0 1000px #E8F5E9}.report-print .kpi,.report-print tr:nth-child(even) td{background-color:#F4FAF4!important}}
 </style></head><body>
 <div class="sidebar"><div class="logo">
   <div>
@@ -22,7 +24,7 @@
     <b>FIDELIDADE BPO</b><br>
     <span>DASHBOARD DE QUALIDADE</span>
   </div>
-</div><div class="menu"><a class="active" onclick="tab('dashboard',this)"><i class="fa fa-house"></i> Dashboard</a><a onclick="tab('dadosMes',this)"><i class="fa fa-chart-column"></i> Dados do Mês</a><a onclick="tab('nova',this)"><i class="fa fa-clipboard-check"></i> Nova Monitorização</a><a onclick="tab('historico',this)"><i class="fa fa-list"></i> Monitorizações</a><a onclick="tab('config',this)"><i class="fa fa-gear"></i> Configuração</a></div></div>
+</div><div class="menu"><a class="active" onclick="tab('dashboard',this)"><i class="fa fa-house"></i> Dashboard</a><a onclick="tab('dadosMes',this)"><i class="fa fa-chart-column"></i> Dados do Mês</a><a onclick="tab('nova',this)"><i class="fa fa-clipboard-check"></i> Nova Monitorização</a><a onclick="tab('historico',this)"><i class="fa fa-list"></i> Monitorizações</a><a onclick="tab('relatorios',this)"><i class="fa fa-file-pdf"></i> Relatórios Individuais</a><a onclick="tab('config',this)"><i class="fa fa-gear"></i> Configuração</a></div></div>
 <div class="main"><div class="top"><h2>Dashboard de Qualidade</h2><div id="clock"></div></div>
 <section id="dashboard"><div class="cards"><div class="card"><h3>Qualidade Global</h3><h1 id="gq">100%</h1></div><div class="card"><h3>Monitorizações</h3><h1 id="gm">0</h1></div><div class="card"><h3>Colaboradores</h3><h1 id="gc">0</h1></div><div class="card"><h3>Abaixo de 90%</h3><h1 id="ga">0</h1></div><div class="card"><h3>Não auditáveis</h3><h1 id="gerr">0</h1></div></div><div class="content"><div class="panel"><h3 id="objetivoTitulo">Acompanhamento do Objetivo Mensal</h3><p class="small" style="margin-bottom:14px">Objetivo: 25 monitorizações por colaborador</p><div class="cards" style="padding:0;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div class="card"><h3>Objetivo</h3><h1 id="objTotal">1150</h1></div><div class="card"><h3>Monitorizadas</h3><h1 id="objFeitas">0</h1></div><div class="card"><h3>Em falta</h3><h1 id="objFalta">1150</h1></div></div><div class="bar"><div id="objFill" class="fill"></div></div><div style="display:flex;justify-content:flex-end;margin-top:20px"><button type="button" onclick="exportObjetivo()"><i class="fa fa-file-export"></i> Exportar Excel</button></div><div class="table-wrap" style="margin-top:20px"><table><thead><tr><th>Colaborador</th><th>Situação</th><th>Objetivo</th><th>Monitorizadas</th><th>Em falta</th><th>Execução</th></tr><tr class="filtros-objetivo"><th><input type="text" id="filtroObjColaborador" placeholder="Filtrar nome" aria-label="Filtrar por nome do colaborador" oninput="filtrarObjetivo()"></th><th></th><th></th><th></th><th></th><th></th></tr></thead><tbody id="objetivoBody"></tbody></table><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px"><span class="small" id="objetivoFiltroInfo" aria-live="polite"></span><button type="button" class="secondary" onclick="limparFiltrosObjetivo()">Limpar filtros</button></div></div></div><div class="panel"><h3>Resumo por Equipa</h3><div class="table-wrap"><table><thead><tr><th>Equipa</th><th>Monitorizações</th><th>Qualidade</th></tr></thead><tbody id="eqBody"></tbody></table></div></div></div></section>
 <section id="dadosMes" class="hidden"><div class="content"><div class="panel"><h3>Dados do Mês</h3><div class="grid"><div class="field"><label>Mês</label><select id="mesDados" onchange="renderDadosMes()"></select></div><div class="field"><label>Ano</label><select id="anoDados" onchange="renderDadosMes()"></select></div></div></div><div class="cards"><div class="card"><h3>Monitorizações</h3><h1 id="dmMonitorizacoes">0</h1></div><div class="card"><h3>Qualidade Média</h3><h1 id="dmQualidade">0%</h1></div><div class="card"><h3>Colaboradores</h3><h1 id="dmColaboradores">0</h1></div><div class="card"><h3>Abaixo de 90%</h3><h1 id="dmAbaixo90">0</h1></div><div class="card"><h3>Não auditáveis</h3><h1 id="dmNaoAuditaveis">0</h1></div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin-bottom:0">Resumo por Equipa</h3><button type="button" onclick="exportResumoEquipas()"><i class="fa fa-file-export"></i> Exportar Resumo por Equipa</button></div><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Equipa</th><th>Monitorizações</th><th>Não auditáveis</th><th>Qualidade Média</th><th>Abaixo de 90%</th></tr></thead><tbody id="dmEquipaBody"></tbody></table></div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin-bottom:0">Ranking de Colaboradores</h3><button type="button" onclick="exportRankingColaboradores()"><i class="fa fa-file-export"></i> Exportar Ranking</button></div><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Pos.</th><th>Colaborador</th><th>Monitorizações</th><th>Não auditáveis</th><th>Qualidade Média</th><th>Abaixo de 90%</th></tr></thead><tbody id="dmRankingBody"></tbody></table></div></div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin-bottom:0">Monitorizações do Mês</h3><button type="button" onclick="exportDadosMes()"><i class="fa fa-file-export"></i> Exportar Dados do Mês</button></div><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>Data</th><th>Colaborador</th><th>Equipa</th><th>Tarefa</th><th>GAMA/Processo</th><th>Tipo</th><th>Qualidade</th></tr></thead><tbody id="dmMonitorizacoesBody"></tbody></table></div></div></div></section><section id="nova" class="hidden"><div class="content"><div class="panel"><h3>Dados da Monitorização</h3><div class="grid"><div class="field"><label>Colaborador</label><select id="colaborador"><option value="">Selecionar colaborador</option></select></div><div class="field"><label>Equipa</label><select id="equipa"><option value="">Selecionar equipa</option><option>Automóvel</option><option>Ocorrências</option><option>Saúde</option></select></div><div class="field"><label>Tarefa Monitorizada</label><select id="tarefa"><option value="">Selecionar equipa primeiro</option></select></div><div class="field"><label>Data Monitorização</label><input id="dataMonitorizacao" type="date"></div>
@@ -55,6 +57,21 @@
   </div>
 </div>
 </div></div></section>
+<section id="relatorios" class="hidden"><div class="content">
+<div class="panel"><h3>Relatórios Individuais</h3>
+<p class="small" style="margin-bottom:18px">Gera relatórios mensais por colaborador. Todas as monitorizações com qualidade inferior a 100% são consideradas penalizadas, mesmo quando existe apenas um critério penalizado.</p>
+<div class="grid">
+<div class="field"><label>Mês</label><select id="relMes"></select></div>
+<div class="field"><label>Ano</label><select id="relAno"></select></div>
+<div class="field"><label>Colaborador</label><select id="relColaborador"><option value="">Selecionar colaborador</option></select></div>
+</div>
+<div id="relResumo" class="detail" style="margin-top:16px">Seleciona o mês, o ano e o colaborador para consultar o resumo.</div>
+<div class="actions" style="justify-content:flex-start;flex-wrap:wrap">
+<button type="button" onclick="gerarRelatorioIndividual()"><i class="fa fa-file-pdf"></i> Gerar relatório do colaborador</button>
+<button type="button" class="secondary" onclick="gerarRelatoriosTodos()"><i class="fa fa-files-o"></i> Gerar relatórios de todos</button>
+</div>
+<p class="small" style="margin-top:12px">O relatório abre numa janela própria. Na impressão, seleciona “Guardar como PDF”. A opção “todos” reúne os relatórios num único ficheiro, com uma página de início para cada colaborador.</p>
+</div></div></section>
 <section id="config" class="hidden"><div class="content"><div class="panel"><h3>Configuração</h3>
 <div class="field" style="margin-top:16px;margin-bottom:18px">
 <label>Pesquisar lista</label>
@@ -82,7 +99,9 @@
 <hr style="margin:20px 0;border:0;border-top:1px solid #eee">
 <hr style="margin:20px 0;border:0;border-top:1px solid #eee"></div></div></section>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
+
+</script>
 <script>
 // CONFIGURAÇÃO SUPABASE: substituir pelos dados do projeto (Project URL e publishable/anon key).
 const SUPABASE_URL = 'https://bijndfsxrzjviwrdvwms.supabase.co';
@@ -119,7 +138,7 @@ const C={
 };
 let resp={};
 function data(){return JSON.parse(localStorage.getItem('qualidade_v1')||'[]')}function save(d){localStorage.setItem('qualidade_v1',JSON.stringify(d))}function cols(){return ordenarUsersNomes([...new Set(getUsersNomes().map(x=>String(x.nome||'').trim()).filter(Boolean).map(nome=>({nome}))) ]).map(x=>x.nome)}function saveCols(c){localStorage.setItem('qualidade_cols_v2',JSON.stringify(c))}
-function tab(id,el){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');if(id==='dashboard')dash();if(id==='dadosMes'){initDadosMes();renderDadosMes()}if(id==='historico'){initHistoricoFiltros();renderHistorico();}if(id==='config'){renderCols();const p=document.getElementById('pesquisarUsers');if(p)p.value='';renderUsersNomes();preencherColaboradoresErro();renderErrosSistema();if(!document.getElementById('erroData').value)document.getElementById('erroData').value=new Date().toISOString().slice(0,10)}}
+function tab(id,el){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');if(id==='dashboard')dash();if(id==='dadosMes'){initDadosMes();renderDadosMes()}if(id==='historico'){initHistoricoFiltros();renderHistorico();}if(id==='relatorios'){initRelatorios();renderResumoRelatorio();}if(id==='config'){renderCols();const p=document.getElementById('pesquisarUsers');if(p)p.value='';renderUsersNomes();preencherColaboradoresErro();renderErrosSistema();if(!document.getElementById('erroData').value)document.getElementById('erroData').value=new Date().toISOString().slice(0,10)}}
 function fillCols(){let c=cols();let s=document.getElementById('colaborador');s.innerHTML='<option value="">Selecionar colaborador</option>'+c.map(x=>`<option>${x}</option>`).join('');let f=document.getElementById('fc');f.innerHTML='<option value="">Todos</option>'+c.map(x=>`<option>${x}</option>`).join('')}
 function renderCols(){fillCols();document.getElementById('cols').innerHTML=cols().map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span>${x}</span><button class="danger" onclick="delCol(${i})">Remover</button></div>`).join('')}
 function addCol(){
@@ -741,4 +760,122 @@ function limparFiltrosObjetivo(){
 
 function dash(){const all=data(),now=new Date(),y=now.getFullYear(),m=now.getMonth();const monthly=all.filter(r=>{const raw=r.dataMonitorizacao;if(!raw)return false;const dt=new Date(String(raw).substring(0,10)+'T00:00:00');return !isNaN(dt.getTime())&&dt.getFullYear()===y&&dt.getMonth()===m});document.getElementById('gm').textContent=monthly.length;document.getElementById('gc').textContent=new Set(monthly.map(x=>x.colaborador)).size;document.getElementById('ga').textContent=monthly.filter(x=>(+x.qualidade||0)<90).length;const errorRows=errosSistema().filter(x=>{const dt=new Date(String(x.data||'').substring(0,10)+'T00:00:00');return !isNaN(dt.getTime())&&dt.getFullYear()===y&&dt.getMonth()===m});document.getElementById('gerr').textContent=errorRows.length;document.getElementById('gq').textContent=formatPercent(monthly.length?monthly.reduce((a,x)=>a+(+x.qualidade||0),0)/monthly.length:100);let es=['Automóvel','Ocorrências','Saúde'];document.getElementById('eqBody').innerHTML=es.map(e=>{let x=monthly.filter(r=>r.equipa===e),q=x.length?x.reduce((a,r)=>a+(+r.qualidade||0),0)/x.length:0;return `<tr><td>${e}</td><td>${x.length}</td><td>${x.length?formatPercent(q):'—'}</td></tr>`}).join('');const users=getUsersNomes(),absentNames=new Set(users.filter(u=>u.status==='nao_auditavel'||u.status==='ausente').map(u=>String(u.nome||'').trim())),roster=cols(),activeRoster=roster.filter(n=>!absentNames.has(n)),goalEach=25,totalGoal=activeRoster.length*goalEach,done=monthly.filter(r=>!absentNames.has(String(r.colaborador||'').trim())).length,missing=Math.max(0,totalGoal-done),pct=totalGoal?Math.min(100,done/totalGoal*100):0;document.getElementById('objetivoTitulo').textContent='Acompanhamento do Objetivo Mensal — '+now.toLocaleDateString('pt-PT',{month:'long',year:'numeric'});document.getElementById('objTotal').textContent=totalGoal;document.getElementById('objFeitas').textContent=done;document.getElementById('objFalta').textContent=missing;document.getElementById('objFill').style.width=pct+'%';document.getElementById('objetivoBody').innerHTML=roster.map(n=>{const absent=absentNames.has(n),count=monthly.filter(r=>r.colaborador===n).length,goal=absent?0:goalEach,rem=absent?'—':Math.max(0,goalEach-count),pc=absent?0:Math.min(100,count/goalEach*100);return `<tr><td>${esc(n)}</td><td><span class="badge ${absent?'mid':'good'}">${absent?'Não auditável':'Ativo'}</span></td><td>${absent?'—':goalEach}</td><td>${count}</td><td>${rem}</td><td>${absent?'—':`<span class="badge ${count>=goalEach?'good':count>0?'mid':'bad'}">${pc.toFixed(0)}%</span>`}</td></tr>`}).join('');filtrarObjetivo()}
 document.getElementById('equipa').addEventListener('change',tarefas);document.getElementById('tarefa').addEventListener('change',renderCriteria);function clock(){document.getElementById('clock').textContent=new Date().toLocaleString('pt-PT')}setInterval(clock,1000);clock();fillCols();initDadosMes();dash();renderUsersNomes();preencherColaboradoresErro();renderErrosSistema();if(document.getElementById('erroData'))document.getElementById('erroData').value=new Date().toISOString().slice(0,10);carregarSupabase();
+// RELATÓRIOS INDIVIDUAIS — considera penalizada qualquer monitorização abaixo de 100%.
+function relatorioDate(r){
+  const raw=r.dataMonitorizacao||r.data;
+  if(!raw)return null;
+  const s=String(raw);
+  const d=s.includes('T')?new Date(s):new Date(s+'T00:00:00');
+  return isNaN(d.getTime())?null:d;
+}
+function initRelatorios(){
+  const mes=document.getElementById('relMes'),ano=document.getElementById('relAno'),col=document.getElementById('relColaborador');
+  if(!mes||!ano||!col)return;
+  const nomes=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const oldMes=mes.value,oldAno=ano.value,oldCol=col.value;
+  mes.innerHTML=nomes.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+  const years=[...new Set(data().map(r=>{const d=relatorioDate(r);return d?d.getFullYear():null}).filter(Boolean))];
+  const currentYear=new Date().getFullYear();if(!years.includes(currentYear))years.push(currentYear);years.sort((a,b)=>b-a);
+  ano.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  const names=[...new Set([...cols(),...data().map(r=>r.colaborador).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt-PT'));
+  col.innerHTML='<option value="">Selecionar colaborador</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  mes.value=oldMes||String(new Date().getMonth()+1);ano.value=years.includes(+oldAno)?oldAno:String(currentYear);col.value=oldCol;
+  mes.onchange=renderResumoRelatorio;ano.onchange=renderResumoRelatorio;col.onchange=renderResumoRelatorio;
+}
+function relatorioRows(todos=false){
+  const m=+(document.getElementById('relMes')?.value||0),y=+(document.getElementById('relAno')?.value||0),nome=todos?'':(document.getElementById('relColaborador')?.value||'');
+  return data().filter(r=>{
+    if(r.tipo==='nao_auditavel'||(nome&&r.colaborador!==nome))return false;
+    const d=relatorioDate(r);return d&&d.getMonth()+1===m&&d.getFullYear()===y;
+  }).sort((a,b)=>(relatorioDate(a)?.getTime()||0)-(relatorioDate(b)?.getTime()||0));
+}
+function relatorioFalhas(r){
+  const cs=Array.isArray(r.criterios)?r.criterios:[];
+  const answers=r.respostas||{};
+  return cs.filter(c=>Array.isArray(c)&&c[3]!=='info'&&isPenalty(c,cs,answers)).map(c=>({id:c[0],criterio:c[1],resposta:answers[c[0]],observacao:(r.observacoes||{})[c[0]]||''}));
+}
+function relatorioMesNome(){return document.getElementById('relMes').selectedOptions[0]?.textContent||''}
+function renderResumoRelatorio(){
+  const box=document.getElementById('relResumo');if(!box)return;
+  const nome=document.getElementById('relColaborador').value;
+  if(!nome){box.textContent='Seleciona o mês, o ano e o colaborador para consultar o resumo.';return;}
+  const rows=relatorioRows(),below=rows.filter(r=>(+r.qualidade||0)<100),perfect=rows.length-below.length;
+  const avg=rows.length?rows.reduce((s,r)=>s+(+r.qualidade||0),0)/rows.length:0;
+  const failedCriteria=below.reduce((s,r)=>s+relatorioFalhas(r).length,0);
+  box.innerHTML=`<b>${esc(nome)}</b> · ${esc(relatorioMesNome())} ${esc(document.getElementById('relAno').value)}<br><br><b>${rows.length}</b> monitorizações · <b>${below.length}</b> abaixo de 100% · <b>${perfect}</b> a 100% · <b>${failedCriteria}</b> critérios penalizados · qualidade média <b>${formatPercent(avg)}</b>${rows.length?'':'<br><br>Não existem monitorizações para este colaborador no período selecionado.'}`;
+}
+function buildReportPage(nome,rows,mes,ano,logoUrl){
+  const below=rows.filter(r=>(+r.qualidade||0)<100);
+  const perfect=rows.length-below.length;
+  const avg=rows.length?rows.reduce((s,r)=>s+(+r.qualidade||0),0)/rows.length:0;
+  const errors=below.reduce((s,r)=>s+relatorioFalhas(r).length,0);
+  const monthLabel=mes;
+  const details=below.flatMap(r=>{
+    const failures=relatorioFalhas(r);
+    const d=relatorioDate(r)?.toLocaleDateString('pt-PT')||'—';
+    if(!failures.length)return [[d,r.equipa||'—',r.tarefa||'—',r.gama||'—',formatPercent(r.qualidade), 'Penalização registada', '—', '—']];
+    return failures.map(f=>[d,r.equipa||'—',r.tarefa||'—',r.gama||'—',formatPercent(r.qualidade),f.criterio,f.resposta==='sim'?'Sim':f.resposta==='nao'?'Não':String(f.resposta||'—'),f.observacao||'—']);
+  });
+  const table=details.length?details.map(row=>`<tr>${row.map((v,i)=>`<td>${esc(v)}</td>`).join('')}</tr>`).join(''):'<tr><td colspan="8">Não foram identificadas monitorizações abaixo de 100% neste período.</td></tr>';
+  return `<section class="report-page">
+    <header class="report-banner"><div><h1>Relatório Individual de Qualidade</h1><div class="sub">FIDELIDADE BPO · Acompanhamento mensal</div></div><img src="${esc(logoUrl)}" alt="Logótipo Fidelidade BPO"></header>
+    <div class="report-meta"><div class="meta-box"><span>COLABORADOR</span><b>${esc(nome)}</b></div><div class="meta-box"><span>PERÍODO</span><b>${esc(monthLabel)} ${esc(ano)}</b></div><div class="meta-box"><span>DATA DE EMISSÃO</span><b>${new Date().toLocaleDateString('pt-PT')}</b></div></div>
+    <div class="report-kpis"><div class="kpi"><span>Total de monitorizações</span><b>${rows.length}</b></div><div class="kpi"><span>Abaixo de 100%</span><b>${below.length}</b></div><div class="kpi"><span>Monitorizações a 100%</span><b>${perfect}</b></div><div class="kpi"><span>Qualidade média</span><b>${formatPercent(avg)}</b></div></div>
+    <div class="callout"><b>${below.length?`Foram identificadas ${below.length} monitorizações abaixo dos 100%.`:'Não foram identificadas monitorizações abaixo dos 100%.'}</b> ${errors?`No total, correspondem a ${errors} critério(s) penalizado(s).`:''} Qualquer resultado inferior a 100% é incluído, independentemente do número de critérios penalizados.</div>
+    <h2>Detalhe das monitorizações penalizadas</h2>
+    <table><thead><tr><th>Data</th><th>Equipa</th><th>Tarefa</th><th>GAMA / Processo</th><th>Qualidade</th><th>Critério penalizado</th><th>Resposta</th><th>Observações</th></tr></thead><tbody>${table}</tbody></table>
+    <div class="report-footer"><span>Documento de acompanhamento interno · Fidelidade BPO</span><span>${esc(nome)} · ${esc(monthLabel)} ${esc(ano)}</span></div>
+  </section>`;
+}
+async function printReports(entries){
+  if(!entries.length)return alert('Não existem colaboradores com monitorizações no período selecionado.');
+  const mes=relatorioMesNome();
+  const ano=document.getElementById('relAno').value;
+  const logoUrl=new URL('logo2.png',location.href).href;
+  const pages=entries.map(e=>buildReportPage(e.nome,e.rows,mes,ano,logoUrl)).join('');
+  const printWindow=window.open('','_blank');
+  if(!printWindow){alert('O navegador bloqueou a janela do relatório. Permite janelas de pop-up para este ficheiro e tenta novamente.');return;}
+  const reportCss=`
+    @page{size:A4 landscape;margin:10mm}
+    *{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    html,body{margin:0;padding:0;background:#fff;font-family:Arial,sans-serif;color:#263238}
+    .report-print{width:100%;font-family:Arial,sans-serif;color:#263238}
+    .report-page{page-break-after:always;break-after:page;padding:0;min-height:180mm}
+    .report-page:last-child{page-break-after:auto;break-after:auto}
+    .report-banner{background:#1B5E20!important;color:#fff!important;padding:22px 26px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .report-banner img{max-width:155px;max-height:48px;object-fit:contain}
+    h1{font-size:22px;margin:0 0 5px}.sub{font-size:12px;opacity:.9}
+    .report-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+    .meta-box{background:#E8F5E9!important;border:1px solid #C8E6C9;border-radius:8px;padding:11px}
+    .meta-box span{display:block;color:#2E7D32;font-size:10px;margin-bottom:5px}.meta-box b{font-size:14px}
+    .report-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 20px}
+    .kpi{background:#F4FAF4!important;border:1px solid #C8E6C9;border-left:4px solid #2E7D32;border-radius:8px;padding:12px}
+    .kpi span{display:block;font-size:10px;color:#47734B;margin-bottom:6px}.kpi b{font-size:20px;color:#1B5E20}
+    .callout{background:#E8F5E9!important;border-left:4px solid #43A047;padding:12px 14px;border-radius:6px;margin:14px 0;font-size:12px}
+    h2{font-size:15px;color:#1B5E20;margin:20px 0 9px}
+    table{width:100%;border-collapse:collapse;font-size:10px}th{background:#1B5E20!important;color:#fff!important;text-align:left;padding:8px}td{padding:7px;border-bottom:1px solid #DCEBDD;vertical-align:top}tr:nth-child(even) td{background:#F4FAF4!important}
+    .report-footer{margin-top:20px;border-top:1px solid #dfe6df;padding-top:8px;color:#78909c;font-size:9px;display:flex;justify-content:space-between}
+  `;
+  const safeMes=mes.replace(/[^\w-]+/g,'_');
+  const filename=entries.length===1
+    ? `Relatorio_Qualidade_${entries[0].nome.replace(/[^\w-]+/g,'_')}_${safeMes}_${ano}.pdf`
+    : `Relatorios_Qualidade_${safeMes}_${ano}.pdf`;
+  printWindow.document.open();
+  printWindow.document.write(`<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>${esc(filename.replace(/\.pdf$/i,''))}</title><style>${reportCss}</style></head><body><main class="report-print">${pages}</main><script>window.onload=function(){setTimeout(function(){window.focus();window.print();},500)};<\/script></body></html>`);
+  printWindow.document.close();
+}
+function gerarRelatorioIndividual(){
+  const nome=document.getElementById('relColaborador').value;if(!nome)return alert('Seleciona um colaborador.');
+  const rows=relatorioRows();if(!rows.length)return alert('Não existem monitorizações para este colaborador no período selecionado.');
+  printReports([{nome,rows}]);
+}
+function gerarRelatoriosTodos(){
+  const rows=relatorioRows(true);
+  const groups={};rows.forEach(r=>(groups[r.colaborador||'Sem colaborador']??=[]).push(r));
+  const entries=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'pt-PT')).map(([nome,rs])=>({nome,rows:rs}));
+  if(!entries.length)return alert('Não existem monitorizações no período selecionado.');
+  printReports(entries);
+}
+
+
 </script></body></html>
